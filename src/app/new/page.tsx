@@ -84,7 +84,7 @@ export default function NewRepoPage() {
       if (readme) files.push({ path: "README.md", text: readmeBody });
       if (gitignore) files.push({ path: ".gitignore", text: `# ${gitignore} .gitignore\nbuild/\ndist/\nnode_modules/\n.env\n.DS_Store\n` });
       if (license) files.push({ path: "LICENSE", text: licenseText(license, user.name || user.login) });
-      await commitFiles(user.login, repo.name, initBranch, "chore: initialize repository", files as never);
+      if (files.length) await commitFiles(user.login, repo.name, initBranch, "chore: initialize repository", files as never);
       toast("Repository created");
       router.push(`/repo?repo=${user.login}/${repo.name}`);
     } catch (e) {

@@ -387,10 +387,14 @@ export async function commitFiles(
   message: string,
   files: CommitFile[]
 ): Promise<{ sha: string; html_url: string }> {
-  const head = await gh<{ object: { sha: string } }>(
-    `/repos/${o}/${r}/git/ref/heads/${encodeURIComponent(branch)}`
-  );
-  const headSha = head.object.sha;
+  // A freshly created repository has no commits yet: fall back to a root commit.
+  let headSha: string | null = null;
+  try {
+    const head = await gh<{ object: { sha: string } }>(`/repos/${o}/${r}/git/ref/heads/${encodeURIComponent(branch)}`);
+    headSha = head.object.sha;
+  } catch {
+    headSha = null;
+  }
 
   const entries: { path: string; mode: string; type: "blob" | "tree" | "commit"; sha: string | null }[] = [];
   for (const f of files) {
@@ -408,9 +412,10 @@ export async function commitFiles(
     entries.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
   }
 
-  const tree = await createTree(o, r, entries, headSha);
-  const commit = await createCommit(o, r, message, tree.sha, [headSha]);
-  await updateRef(o, r, branch, commit.sha);
+  const tree = await createTree(o, r, entries, headSha ?? undefined);
+  const commit = await createCommit(o, r, message, tree.sha, headSha ? [headSha] : []);
+  if (headSha) await updateRef(o, r, branch, commit.sha);
+  else await createRef(o, r, branch, commit.sha);
   return commit;
 }
 

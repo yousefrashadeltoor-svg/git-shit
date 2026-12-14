@@ -413,7 +413,7 @@ export function EditorStudio() {
             <button
               onClick={mode === "repo" ? commitAll : saveProject}
               disabled={busy}
-              className="flex items-center gap-1.5 rounded-lg bg-hazard px-3.5 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-hazard-2 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-lg bg-hazard-2 px-3.5 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#b72e0c] disabled:opacity-50"
             >
               {busy ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
               {mode === "repo" ? t("commitChanges") : t("save")}

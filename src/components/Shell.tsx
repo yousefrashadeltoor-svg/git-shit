@@ -191,7 +191,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 {active && (
                   <motion.span
                     layoutId="dock-active"
-                    className="absolute inset-0 rounded-[16px] bg-hazard"
+                    className="absolute inset-0 rounded-[16px] bg-hazard-2"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
                   />
                 )}

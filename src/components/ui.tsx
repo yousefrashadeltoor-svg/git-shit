@@ -53,7 +53,7 @@ export function Button({ variant = "outline", size = "md", loading, className, c
         size === "sm" && "h-8 px-3 text-[13px]",
         size === "md" && "h-10 px-4 text-[14px]",
         size === "lg" && "h-12 px-6 text-[15px]",
-        variant === "primary" && "bg-hazard text-white shadow-[0_6px_18px_-8px_rgba(255,74,28,0.9)] hover:bg-hazard-2",
+        variant === "primary" && "bg-hazard-2 text-white shadow-[0_6px_18px_-8px_rgba(255,74,28,0.9)] hover:bg-[#b72e0c]",
         variant === "outline" && "border border-line-2 bg-card text-ink hover:border-ink hover:bg-paper-2",
         variant === "ghost" && "text-ink-2 hover:bg-paper-2 hover:text-ink",
         variant === "danger" && "border border-hazard/40 text-hazard hover:bg-hazard hover:text-white",
@@ -89,7 +89,7 @@ export function Badge({
       className={clsx(
         "label inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5",
         tone === "neutral" && "bg-paper-2 text-ink-2",
-        tone === "hazard" && "bg-hazard text-white",
+        tone === "hazard" && "bg-hazard-2 text-white",
         tone === "tech" && "bg-tech text-white",
         tone === "mint" && "bg-mint text-white",
         tone === "muted" && "border border-line text-muted",
